@@ -24,16 +24,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Erzwingt einen ECHTEN Stopp nach der konfigurierten Disc-Laenge, unabhaengig
- * davon, ob die eigentliche Audiodatei laenger ist oder Sophisticated Backpacks
- * den natuerlichen Stopp ignoriert.
+ * Erzwingt einen echten Stopp nach der konfigurierten Disc-Laenge, indem per
+ * FakePlayer ein leerer Rechtsklick auf die Jukebox simuliert wird (derselbe
+ * Code-Pfad wie beim manuellen Auswerfen).
  *
- * Funktionsweise: Beim Einlegen einer unserer Discs merken wir uns Position +
- * Zeitpunkt. Nach Ablauf der konfigurierten Sekunden simulieren wir per
- * FakePlayer einen leeren Rechtsklick auf die Jukebox - EXAKT derselbe
- * Code-Pfad, der beim manuellen Auswerfen zuverlaessig den Ton stoppt.
- *
- * EXPERIMENTELL - hoechste Unsicherheit aller bisherigen Features dieser Mod.
+ * EXPERIMENTELL.
  */
 @Mod.EventBusSubscriber(modid = MyMusic.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModJukeboxAutoStop {
@@ -48,6 +43,10 @@ public class ModJukeboxAutoStop {
 
     @SubscribeEvent
     public static void onRightClickJukebox(PlayerInteractEvent.RightClickBlock event) {
+        if (!ModConfig.AUTO_STOP_ENABLED.get()) {
+            return;
+        }
+
         Level level = event.getLevel();
         if (level.isClientSide()) {
             return;
@@ -60,7 +59,7 @@ public class ModJukeboxAutoStop {
             return;
         }
         if (state.getValue(JukeboxBlock.HAS_RECORD)) {
-            return; // schon belegt, kein Insert-Vorgang
+            return;
         }
 
         ItemStack heldItem = event.getItemStack();
@@ -77,7 +76,7 @@ public class ModJukeboxAutoStop {
             }
         }
         if (discId == null) {
-            return; // fremde Disc, nicht unsere - nicht anfassen
+            return;
         }
 
         int lengthSeconds = 180;
@@ -122,7 +121,7 @@ public class ModJukeboxAutoStop {
             return;
         }
         if (!state.getValue(JukeboxBlock.HAS_RECORD)) {
-            return; // wurde in der Zwischenzeit schon manuell ausgeworfen
+            return;
         }
 
         FakePlayer fakePlayer = FakePlayerFactory.getMinecraft(level);

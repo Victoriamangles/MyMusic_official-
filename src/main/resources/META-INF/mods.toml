@@ -6,11 +6,10 @@ issueTrackerURL=""
 [[mods]]
 modId="mymusic"
 version="${file.jarVersion}"
-displayName="MyMusic Privat"
+displayName="MyMusic Official"
 authors="Victoriamangles"
 description='''
-Private-Use Mod die eigene Music Discs mit individuellen Sounds und Texturen ins Spiel bringt.
-Nur zur privaten Nutzung gedacht, keine Weiterverbreitung.
+Custom Music Disc Mod - bring your own music. 100 Disc Slots.
 '''
 
 [[dependencies.mymusic]]

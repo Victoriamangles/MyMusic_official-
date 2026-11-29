@@ -6,23 +6,22 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Liest config/MyMusic/DiscLengths.txt direkt und synchron ein - UMGEHT damit
- * das Forge-ModConfig-Timing-Problem komplett (COMMON-Configs werden erst NACH
- * der Item-Registrierung geladen, Type.STARTUP existiert in Forge 47.4.2 nicht).
+ * Liest config/MyMusic/DiscLengths.txt direkt und synchron ein - umgeht damit
+ * das Forge-ModConfig-Timing-Problem komplett.
  *
- * Format der Datei (sehr simpel, eine Zeile pro Disc):
- * disc1=590
- * disc2=225
- * ...
+ * WICHTIG (seit 03.10.2026): Diese Klasse ERWEITERT jetzt eine bestehende Datei
+ * um fehlende Discs (z.B. wenn neue Discs 41-100 hinzukommen), statt die Datei
+ * nur beim allerersten Fehlen komplett neu zu schreiben. Bereits vom Spieler
+ * editierte Werte bleiben dabei unangetastet.
  *
- * Wird beim ersten Start automatisch mit den Standardwerten aus ModDiscs
- * befuellt, falls die Datei noch nicht existiert.
+ * Format: discX=Sekunden
  */
 public class ModDiscLengths {
 
@@ -35,13 +34,40 @@ public class ModDiscLengths {
     }
 
     /**
-     * Legt die Datei mit den Standardwerten an, falls sie noch nicht existiert.
+     * Liest die Datei ein (falls vorhanden), ergaenzt fehlende Disc-Eintraege
+     * mit ihren Standardwerten, und schreibt die Datei danach vollstaendig neu -
+     * bestehende, bereits editierte Werte bleiben dabei erhalten.
      */
-    private static void ensureConfigExists(List<String> discIds, Map<String, Integer> defaults) {
+    public static void load(List<String> discIds, Map<String, Integer> defaults) {
         Path path = getConfigFile();
+        Map<String, Integer> existing = new LinkedHashMap<>();
+
         try {
-            if (!Files.exists(path)) {
+            if (Files.exists(path)) {
+                List<String> lines = Files.readAllLines(path);
+                for (String line : lines) {
+                    line = line.trim();
+                    if (line.isEmpty() || line.startsWith("//")) {
+                        continue;
+                    }
+                    Matcher matcher = LINE_PATTERN.matcher(line);
+                    if (matcher.matches()) {
+                        existing.put(matcher.group(1), Integer.parseInt(matcher.group(2)));
+                    }
+                }
+            } else {
                 Files.createDirectories(path.getParent());
+            }
+
+            boolean changed = false;
+            for (String id : discIds) {
+                if (!existing.containsKey(id)) {
+                    existing.put(id, defaults.getOrDefault(id, 180));
+                    changed = true;
+                }
+            }
+
+            if (changed || !Files.exists(path)) {
                 StringBuilder sb = new StringBuilder();
                 sb.append("// MyMusic - Disc-Laengen in Sekunden\n");
                 sb.append("// Der NAME jeder Disc bleibt fest (lang-Dateien) - hier nur die Laenge\n");
@@ -49,41 +75,16 @@ public class ModDiscLengths {
                 sb.append("// Format: discX=Sekunden\n");
                 sb.append("//\n");
                 for (String id : discIds) {
-                    sb.append(id).append("=").append(defaults.getOrDefault(id, 180)).append("\n");
+                    sb.append(id).append("=").append(existing.getOrDefault(id, 180)).append("\n");
                 }
                 Files.writeString(path, sb.toString());
             }
         } catch (IOException e) {
-            System.err.println("[MyMusic] Konnte DiscLengths.txt nicht anlegen: " + e.getMessage());
+            System.err.println("[MyMusic] Konnte DiscLengths.txt nicht lesen/schreiben: " + e.getMessage());
         }
-    }
 
-    /**
-     * Liest die Datei ein. MUSS aufgerufen werden, BEVOR ModDiscs.ALL final
-     * aufgebaut wird, damit die Werte direkt in die DiscDefinition einfliessen
-     * (statt spaeter versuchen zu muessen, ein bereits registriertes Item zu
-     * aendern - das geht nicht mehr).
-     */
-    public static void load(List<String> discIds, Map<String, Integer> defaults) {
-        ensureConfigExists(discIds, defaults);
         OVERRIDES.clear();
-
-        Path path = getConfigFile();
-        try {
-            List<String> lines = Files.readAllLines(path);
-            for (String line : lines) {
-                line = line.trim();
-                if (line.isEmpty() || line.startsWith("//")) {
-                    continue;
-                }
-                Matcher matcher = LINE_PATTERN.matcher(line);
-                if (matcher.matches()) {
-                    OVERRIDES.put(matcher.group(1), Integer.parseInt(matcher.group(2)));
-                }
-            }
-        } catch (IOException e) {
-            System.err.println("[MyMusic] Konnte DiscLengths.txt nicht lesen: " + e.getMessage());
-        }
+        OVERRIDES.putAll(existing);
     }
 
     public static int getLength(String discId, int defaultValue) {

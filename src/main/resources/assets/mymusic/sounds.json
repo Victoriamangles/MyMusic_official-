@@ -278,5 +278,425 @@
     "sounds": [
       "mymusic:records/disc40"
     ]
+  },
+  "disc41": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc41",
+    "sounds": [
+      "mymusic:records/disc41"
+    ]
+  },
+  "disc42": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc42",
+    "sounds": [
+      "mymusic:records/disc42"
+    ]
+  },
+  "disc43": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc43",
+    "sounds": [
+      "mymusic:records/disc43"
+    ]
+  },
+  "disc44": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc44",
+    "sounds": [
+      "mymusic:records/disc44"
+    ]
+  },
+  "disc45": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc45",
+    "sounds": [
+      "mymusic:records/disc45"
+    ]
+  },
+  "disc46": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc46",
+    "sounds": [
+      "mymusic:records/disc46"
+    ]
+  },
+  "disc47": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc47",
+    "sounds": [
+      "mymusic:records/disc47"
+    ]
+  },
+  "disc48": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc48",
+    "sounds": [
+      "mymusic:records/disc48"
+    ]
+  },
+  "disc49": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc49",
+    "sounds": [
+      "mymusic:records/disc49"
+    ]
+  },
+  "disc50": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc50",
+    "sounds": [
+      "mymusic:records/disc50"
+    ]
+  },
+  "disc51": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc51",
+    "sounds": [
+      "mymusic:records/disc51"
+    ]
+  },
+  "disc52": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc52",
+    "sounds": [
+      "mymusic:records/disc52"
+    ]
+  },
+  "disc53": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc53",
+    "sounds": [
+      "mymusic:records/disc53"
+    ]
+  },
+  "disc54": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc54",
+    "sounds": [
+      "mymusic:records/disc54"
+    ]
+  },
+  "disc55": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc55",
+    "sounds": [
+      "mymusic:records/disc55"
+    ]
+  },
+  "disc56": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc56",
+    "sounds": [
+      "mymusic:records/disc56"
+    ]
+  },
+  "disc57": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc57",
+    "sounds": [
+      "mymusic:records/disc57"
+    ]
+  },
+  "disc58": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc58",
+    "sounds": [
+      "mymusic:records/disc58"
+    ]
+  },
+  "disc59": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc59",
+    "sounds": [
+      "mymusic:records/disc59"
+    ]
+  },
+  "disc60": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc60",
+    "sounds": [
+      "mymusic:records/disc60"
+    ]
+  },
+  "disc61": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc61",
+    "sounds": [
+      "mymusic:records/disc61"
+    ]
+  },
+  "disc62": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc62",
+    "sounds": [
+      "mymusic:records/disc62"
+    ]
+  },
+  "disc63": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc63",
+    "sounds": [
+      "mymusic:records/disc63"
+    ]
+  },
+  "disc64": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc64",
+    "sounds": [
+      "mymusic:records/disc64"
+    ]
+  },
+  "disc65": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc65",
+    "sounds": [
+      "mymusic:records/disc65"
+    ]
+  },
+  "disc66": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc66",
+    "sounds": [
+      "mymusic:records/disc66"
+    ]
+  },
+  "disc67": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc67",
+    "sounds": [
+      "mymusic:records/disc67"
+    ]
+  },
+  "disc68": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc68",
+    "sounds": [
+      "mymusic:records/disc68"
+    ]
+  },
+  "disc69": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc69",
+    "sounds": [
+      "mymusic:records/disc69"
+    ]
+  },
+  "disc70": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc70",
+    "sounds": [
+      "mymusic:records/disc70"
+    ]
+  },
+  "disc71": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc71",
+    "sounds": [
+      "mymusic:records/disc71"
+    ]
+  },
+  "disc72": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc72",
+    "sounds": [
+      "mymusic:records/disc72"
+    ]
+  },
+  "disc73": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc73",
+    "sounds": [
+      "mymusic:records/disc73"
+    ]
+  },
+  "disc74": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc74",
+    "sounds": [
+      "mymusic:records/disc74"
+    ]
+  },
+  "disc75": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc75",
+    "sounds": [
+      "mymusic:records/disc75"
+    ]
+  },
+  "disc76": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc76",
+    "sounds": [
+      "mymusic:records/disc76"
+    ]
+  },
+  "disc77": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc77",
+    "sounds": [
+      "mymusic:records/disc77"
+    ]
+  },
+  "disc78": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc78",
+    "sounds": [
+      "mymusic:records/disc78"
+    ]
+  },
+  "disc79": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc79",
+    "sounds": [
+      "mymusic:records/disc79"
+    ]
+  },
+  "disc80": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc80",
+    "sounds": [
+      "mymusic:records/disc80"
+    ]
+  },
+  "disc81": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc81",
+    "sounds": [
+      "mymusic:records/disc81"
+    ]
+  },
+  "disc82": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc82",
+    "sounds": [
+      "mymusic:records/disc82"
+    ]
+  },
+  "disc83": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc83",
+    "sounds": [
+      "mymusic:records/disc83"
+    ]
+  },
+  "disc84": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc84",
+    "sounds": [
+      "mymusic:records/disc84"
+    ]
+  },
+  "disc85": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc85",
+    "sounds": [
+      "mymusic:records/disc85"
+    ]
+  },
+  "disc86": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc86",
+    "sounds": [
+      "mymusic:records/disc86"
+    ]
+  },
+  "disc87": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc87",
+    "sounds": [
+      "mymusic:records/disc87"
+    ]
+  },
+  "disc88": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc88",
+    "sounds": [
+      "mymusic:records/disc88"
+    ]
+  },
+  "disc89": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc89",
+    "sounds": [
+      "mymusic:records/disc89"
+    ]
+  },
+  "disc90": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc90",
+    "sounds": [
+      "mymusic:records/disc90"
+    ]
+  },
+  "disc91": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc91",
+    "sounds": [
+      "mymusic:records/disc91"
+    ]
+  },
+  "disc92": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc92",
+    "sounds": [
+      "mymusic:records/disc92"
+    ]
+  },
+  "disc93": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc93",
+    "sounds": [
+      "mymusic:records/disc93"
+    ]
+  },
+  "disc94": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc94",
+    "sounds": [
+      "mymusic:records/disc94"
+    ]
+  },
+  "disc95": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc95",
+    "sounds": [
+      "mymusic:records/disc95"
+    ]
+  },
+  "disc96": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc96",
+    "sounds": [
+      "mymusic:records/disc96"
+    ]
+  },
+  "disc97": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc97",
+    "sounds": [
+      "mymusic:records/disc97"
+    ]
+  },
+  "disc98": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc98",
+    "sounds": [
+      "mymusic:records/disc98"
+    ]
+  },
+  "disc99": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc99",
+    "sounds": [
+      "mymusic:records/disc99"
+    ]
+  },
+  "disc100": {
+    "category": "record",
+    "subtitle": "record.mymusic.disc100",
+    "sounds": [
+      "mymusic:records/disc100"
+    ]
   }
 }
