@@ -1,22 +1,19 @@
 package com.victoriamangles.mymusic;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.JukeboxBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -24,11 +21,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Erzwingt einen echten Stopp nach der konfigurierten Disc-Laenge, indem per
- * FakePlayer ein leerer Rechtsklick auf die Jukebox simuliert wird (derselbe
- * Code-Pfad wie beim manuellen Auswerfen).
+ * Erzwingt einen echten Stopp nach der eingestellten Disc-Laenge: Nach Ablauf
+ * wird die Disc ueber JukeboxBlockEntity.popOutRecord() ausgeworfen - derselbe
+ * Code-Pfad, den Vanilla beim manuellen Rechtsklick auf die Jukebox nutzt.
  *
- * EXPERIMENTELL.
+ * Fix 26.11.2026:
+ * - Wird eine Disc vorher manuell getauscht, wird der alte Timer verworfen
+ *   (vorher flog die NEUE Disc zu frueh raus).
+ * - Vor dem Auswerfen wird geprueft, dass noch genau dieselbe Disc drin liegt.
+ * - Kein FakePlayer mehr noetig.
+ * - Timer werden beim Beenden des Servers/der Welt geleert.
+ *
+ * Abschaltbar ueber die Config: playback.auto_stop_enabled
  */
 @Mod.EventBusSubscriber(modid = MyMusic.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModJukeboxAutoStop {
@@ -36,6 +40,7 @@ public class ModJukeboxAutoStop {
     private record ScheduledStop(
             ResourceKey<Level> dimension,
             BlockPos pos,
+            Item disc,
             long stopAtGameTime
     ) {}
 
@@ -59,11 +64,10 @@ public class ModJukeboxAutoStop {
             return;
         }
         if (state.getValue(JukeboxBlock.HAS_RECORD)) {
-            return;
+            return; // schon belegt, kein Einlege-Vorgang
         }
 
-        ItemStack heldItem = event.getItemStack();
-        Item item = heldItem.getItem();
+        Item item = event.getItemStack().getItem();
         if (!(item instanceof RecordItem)) {
             return;
         }
@@ -76,7 +80,7 @@ public class ModJukeboxAutoStop {
             }
         }
         if (discId == null) {
-            return;
+            return; // fremde Disc (z.B. Vanilla) - nicht anfassen
         }
 
         int lengthSeconds = 180;
@@ -87,16 +91,18 @@ public class ModJukeboxAutoStop {
             }
         }
 
+        BlockPos fixedPos = pos.immutable();
+        ResourceKey<Level> dimension = level.dimension();
+        // Alten Timer dieser Jukebox verwerfen (Disc wurde vorher manuell getauscht)
+        SCHEDULED.removeIf(s -> s.dimension().equals(dimension) && s.pos().equals(fixedPos));
+
         long stopAtTick = level.getGameTime() + ((long) lengthSeconds * 20L);
-        SCHEDULED.add(new ScheduledStop(level.dimension(), pos.immutable(), stopAtTick));
+        SCHEDULED.add(new ScheduledStop(dimension, fixedPos, item, stopAtTick));
     }
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
-            return;
-        }
-        if (SCHEDULED.isEmpty()) {
+        if (event.phase != TickEvent.Phase.END || SCHEDULED.isEmpty()) {
             return;
         }
 
@@ -107,29 +113,33 @@ public class ModJukeboxAutoStop {
                 due.add(stop);
                 continue;
             }
-            if (level.getGameTime() >= stop.stopAtGameTime) {
-                forceStop(level, stop.pos);
+            if (level.getGameTime() >= stop.stopAtGameTime()) {
+                forceStop(level, stop);
                 due.add(stop);
             }
         }
         SCHEDULED.removeAll(due);
     }
 
-    private static void forceStop(ServerLevel level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof JukeboxBlock)) {
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        SCHEDULED.clear();
+    }
+
+    private static void forceStop(ServerLevel level, ScheduledStop stop) {
+        if (!level.isLoaded(stop.pos())) {
             return;
         }
-        if (!state.getValue(JukeboxBlock.HAS_RECORD)) {
-            return;
+        BlockState state = level.getBlockState(stop.pos());
+        if (!(state.getBlock() instanceof JukeboxBlock) || !state.getValue(JukeboxBlock.HAS_RECORD)) {
+            return; // wurde zwischenzeitlich schon manuell ausgeworfen
         }
-
-        FakePlayer fakePlayer = FakePlayerFactory.getMinecraft(level);
-        fakePlayer.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-
-        BlockHitResult hitResult = new BlockHitResult(
-                Vec3.atCenterOf(pos), Direction.UP, pos, false);
-
-        state.getBlock().use(state, level, pos, fakePlayer, InteractionHand.MAIN_HAND, hitResult);
+        BlockEntity blockEntity = level.getBlockEntity(stop.pos());
+        if (blockEntity instanceof JukeboxBlockEntity jukebox) {
+            ItemStack current = jukebox.getItem(0);
+            if (!current.isEmpty() && current.getItem() == stop.disc()) {
+                jukebox.popOutRecord();
+            }
+        }
     }
 }

@@ -1,19 +1,30 @@
 package com.victoriamangles.mymusic;
 
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.loading.FMLPaths;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * Config-Werte, die der Spieler selbst anpassen kann.
- * Datei liegt unter: config/MyMusic/mymusic-common.toml
+ * Player-adjustable settings.
+ * File: config/MyMusic/mymusic-common.toml
  *
- * HINWEIS: Disc-Laengen liegen NICHT hier, sondern in der separaten,
- * selbst eingelesenen Datei config/MyMusic/DiscLengths.txt (siehe
- * ModDiscLengths.java).
+ * NOTE: disc names and lengths are fixed in the mod (ModDiscs.java) and
+ * cannot be changed by config.
  */
 public class ModConfig {
+
+    public static final String FILE_NAME = "MyMusic/mymusic-common.toml";
+
+    private static final List<Integer> DEFAULT_BACKGROUND_DISCS = List.of(5, 19, 27, 31, 33, 35, 36, 38);
 
     public static final ForgeConfigSpec COMMON_SPEC;
 
@@ -34,16 +45,16 @@ public class ModConfig {
         builder.push("loot_chests");
 
         LOOT_CHEST_ENABLED = builder
-                .comment("Sollen MyMusic Discs in Loot-Kisten (Dungeons, Mineshafts, etc.) auftauchen können?")
+                .comment("Should MyMusic discs be able to appear in loot chests (dungeons, mineshafts, etc.)?")
                 .define("enabled", true);
 
         LOOT_CHEST_CHANCE = builder
-                .comment("Wahrscheinlichkeit (0.0 bis 1.0), dass eine betroffene Kiste EINE zufällige Disc enthält.",
-                        "0.2 = 20% Chance pro Kiste. Nur relevant wenn 'enabled' true ist.")
+                .comment("Chance (0.0 to 1.0) that an affected chest contains ONE random disc.",
+                        "0.2 = 20% chance per chest. Only relevant if 'enabled' is true.")
                 .defineInRange("chance", 0.2, 0.0, 1.0);
 
         LOOT_CHEST_TABLES = builder
-                .comment("Liste der Loot-Table-IDs, in denen Discs auftauchen können.")
+                .comment("List of loot table IDs in which discs can appear.")
                 .defineList("tables", Arrays.asList(
                         "minecraft:chests/simple_dungeon",
                         "minecraft:chests/abandoned_mineshaft",
@@ -67,12 +78,12 @@ public class ModConfig {
         builder.push("mob_drops");
 
         MOB_DROP_ENABLED = builder
-                .comment("Sollen feindliche Mobs beim Tod gelegentlich eine Disc fallen lassen können?")
+                .comment("Should hostile mobs occasionally drop a disc on death?")
                 .define("enabled", true);
 
         MOB_DROP_CHANCE = builder
-                .comment("Wahrscheinlichkeit (0.0 bis 1.0), dass ein getöteter feindlicher Mob EINE zufällige Disc droppt.",
-                        "0.002 = 0.2% Chance pro Kill.")
+                .comment("Chance (0.0 to 1.0) that a killed hostile mob drops ONE random disc.",
+                        "0.002 = 0.2% chance per kill.")
                 .defineInRange("chance", 0.002, 0.0, 1.0);
 
         builder.pop();
@@ -80,18 +91,21 @@ public class ModConfig {
         builder.push("ambient_music");
 
         BACKGROUND_MUSIC_DISCS = builder
-                .comment("Welche Disc-Nummern sollen ZUSAETZLICH als normale Hintergrundmusik auftauchen?",
-                        "Nur die Nummer eintragen, z.B.: background_music_discs = [1, 4, 6, 12, 41]")
-                .defineList("background_music_discs", Arrays.asList(
-                        5, 19, 27, 31, 33, 35, 36, 38
-                ), obj -> obj instanceof Integer);
+                .comment("Which disc numbers should ADDITIONALLY play as normal background music?",
+                        "Enter only the number, e.g.: background_music_discs = [1, 4, 6, 12, 41]",
+                        "Only discs whose .ogg file exists in config/MyMusic/Music/ are used.",
+                        "They play in all Overworld biomes that have their own music pool (forests,",
+                        "deserts, jungles, mountains, caves, swamps ...). The generic 'music.game'",
+                        "pool is NOT used, to avoid frequent playback in modded dimensions.")
+                .defineList("background_music_discs", new ArrayList<>(DEFAULT_BACKGROUND_DISCS),
+                        obj -> obj instanceof Integer);
 
         builder.pop();
 
         builder.push("playback");
 
         AUTO_STOP_ENABLED = builder
-                .comment("Force-stop: once the length set for a disc (DiscLengths.txt) has elapsed,",
+                .comment("Force-stop: once the built-in length of a disc has elapsed,",
                         "the jukebox ejects the disc so the sound really stops.",
                         "Set to false to keep vanilla behaviour (disc stays inside until taken out).")
                 .define("auto_stop_enabled", true);
@@ -99,5 +113,45 @@ public class ModConfig {
         builder.pop();
 
         COMMON_SPEC = builder.build();
+    }
+
+    /**
+     * Background disc list that is safe to call at any time. If Forge has not
+     * loaded the config yet (early resource loading), the value is read
+     * directly from the .toml file; if that fails too, the default is used.
+     */
+    public static List<Integer> getBackgroundDiscs() {
+        try {
+            List<Integer> result = new ArrayList<>();
+            for (Object o : BACKGROUND_MUSIC_DISCS.get()) {
+                if (o instanceof Number n) {
+                    result.add(n.intValue());
+                }
+            }
+            return result;
+        } catch (IllegalStateException notLoadedYet) {
+            return readBackgroundDiscsFromFile();
+        }
+    }
+
+    private static List<Integer> readBackgroundDiscsFromFile() {
+        Path path = FMLPaths.CONFIGDIR.get().resolve(FILE_NAME);
+        try {
+            if (Files.exists(path)) {
+                String content = new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
+                Matcher m = Pattern.compile("background_music_discs\\s*=\\s*\\[([^\\]]*)\\]").matcher(content);
+                if (m.find()) {
+                    List<Integer> result = new ArrayList<>();
+                    Matcher num = Pattern.compile("\\d+").matcher(m.group(1));
+                    while (num.find()) {
+                        result.add(Integer.parseInt(num.group()));
+                    }
+                    return result;
+                }
+            }
+        } catch (IOException | NumberFormatException e) {
+            System.err.println("[MyMusic] Could not read background_music_discs from config file: " + e.getMessage());
+        }
+        return new ArrayList<>(DEFAULT_BACKGROUND_DISCS);
     }
 }

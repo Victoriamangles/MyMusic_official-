@@ -32,14 +32,28 @@ public class ModExternalResourcePack {
     private static final String SOUND_PREFIX = "sounds/records/";
 
     private static final List<String> AMBIENT_SOUND_EVENTS = List.of(
-            "music.overworld.dripstone_caves",
-            "music.overworld.lush_caves",
+            // Alle 19 biomspezifischen Overworld-Musikpools aus MC 1.20.1 (geprueft
+            // gegen net.minecraft.sounds.SoundEvents, 26.11.2026). Bewusst OHNE den
+            // generischen Pool "music.game" (Ebenen, Ozean, Savanne ...), damit
+            // Tracks nicht in Mod-Dimensionen wie "The Great Below" laufen.
+            "music.overworld.badlands",
+            "music.overworld.bamboo_jungle",
+            "music.overworld.cherry_grove",
             "music.overworld.deep_dark",
+            "music.overworld.desert",
+            "music.overworld.dripstone_caves",
+            "music.overworld.flower_forest",
+            "music.overworld.forest",
+            "music.overworld.frozen_peaks",
             "music.overworld.grove",
             "music.overworld.jagged_peaks",
-            "music.overworld.stony_peaks",
-            "music.overworld.frozen_peaks",
+            "music.overworld.jungle",
+            "music.overworld.lush_caves",
+            "music.overworld.meadow",
+            "music.overworld.old_growth_taiga",
             "music.overworld.snowy_slopes",
+            "music.overworld.sparse_jungle",
+            "music.overworld.stony_peaks",
             "music.overworld.swamp"
     );
 
@@ -95,7 +109,13 @@ public class ModExternalResourcePack {
     }
 
     private static byte[] buildDynamicVanillaSoundsJson() {
-        List<? extends Integer> discNumbers = ModConfig.BACKGROUND_MUSIC_DISCS.get();
+        // Nur Discs, deren Audiodatei im externen Ordner wirklich liegt (sonst
+        // "missing sound"-Warnungen und stumme Ambient-Slots).
+        List<Integer> discNumbers = ModConfig.getBackgroundDiscs().stream()
+                .filter(n -> n >= 1 && n <= 100)
+                .filter(n -> Files.exists(getExternalMusicFolder().resolve("disc" + n + ".ogg")))
+                .distinct()
+                .toList();
 
         String soundsArray = discNumbers.stream()
                 .map(n -> "{\"name\":\"mymusic:records/disc" + n + "\",\"stream\":true}")
