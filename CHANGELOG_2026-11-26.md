@@ -34,3 +34,17 @@ Alle drei Projekte wurden nach den Änderungen erfolgreich gebaut. **Im Spiel si
 - Fixed: auto-stop could eject a newly inserted disc too early if the previous one was swapped manually.
 - `DiscLengths.txt` is read more tolerantly (BOM / ANSI encoding no longer discards all lengths).
 - Config comments are now in English.
+
+## Nachtrag 26.11.2026 (2) – Official fertig für Release
+- **Songlängen fest eingebaut:** disc41–100 haben jetzt ihre echten Längen (gemessen an den Referenz-OGGs, aufgerundet, z. B. Holland 213 s). Vorher standen sie auf 10 s Testlänge, deshalb warf der Auto-Stop die Discs nach wenigen Sekunden aus.
+- **`DiscLengths.txt` entfällt** komplett. Die Official hat eine feste Songliste, die Längen stecken direkt in der Mod. Eine alte `config/MyMusic/DiscLengths.txt` wird ignoriert und kann gelöscht werden.
+- Config-Kommentar und `mods.toml` angepasst, README neu.
+- **Audio-Fund:** 36 OGGs (aus disc41–99, u. a. disc92 Pumped Up Kicks) enthielten zusätzlich einen Video-Datenstrom (Vorschaubild). Minecraft spielt solche Dateien stumm ab. Das Bild wurde verlustfrei entfernt, die Originale liegen in `ogg\_Backup_vor_Reparatur_2026-11-26\`.
+
+### EN (CurseForge)
+- Disc lengths are now built into the mod (real song lengths for disc41–disc100); `DiscLengths.txt` has been removed.
+- Note for players: use audio-only mono OGG files. OGGs that still contain a cover image/video stream (common with YouTube converters) stay silent in Minecraft. Fix: `ffmpeg -i old.ogg -map 0:a:0 -c:a copy discX.ogg`
+
+## Nachtrag 26.11.2026 (3)
+- **disc10 in Official:** „Wardruna – Lyfjaberg“ (507 s) ersetzt durch **BENNETT – Lullaby (205 s)**, wie schon in der Privat-Version. Name in de/en, Untertitel und Länge angepasst.
+- EN: disc10 is now "BENNETT - Lullaby" (205 s) instead of "Wardruna - Lyfjaberg".

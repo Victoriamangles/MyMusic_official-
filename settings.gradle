@@ -5,4 +5,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'mymusicmain'
+rootProject.name = 'mymusic'

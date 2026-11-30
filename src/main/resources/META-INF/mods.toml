@@ -1,31 +1,28 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="All Rights Reserved - Private Use Only"
+license="All Rights Reserved"
 issueTrackerURL=""
 
 [[mods]]
-modId="mymusicmain"
+modId="mymusic"
 version="${file.jarVersion}"
-displayName="MyMusic - Main Music"
+displayName="MyMusic Official"
 authors="Victoriamangles"
 description='''
-<<<<<<< HEAD
-Custom Music Disc Mod - bring your own music. 100 Disc Slots.
-=======
-100 Music Disc Slots - 5 feste Songs, 95 vom Spieler frei konfigurierbar
-(Songname, Laenge und Audiodatei selbst bestimmbar). Kombiniert Loot-Kisten-
-und Mob-Drop-Funktionen sowie konfigurierbare Ambient-Musik.
->>>>>>> 912f588a1a5f369749fd5947f9bf7f03ce0512c9
+Custom Music Disc Mod - bring your own music. 100 disc slots.
+Put mono .ogg files (disc1.ogg ... disc100.ogg) into config/MyMusic/Music/.
+Discs appear in loot chests and as rare mob drops, can play as background music
+and stop automatically after the end of the song.
 '''
 
-[[dependencies.mymusicmain]]
+[[dependencies.mymusic]]
     modId="forge"
     mandatory=true
     versionRange="[47,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.mymusicmain]]
+[[dependencies.mymusic]]
     modId="minecraft"
     mandatory=true
     versionRange="[1.20.1,1.21)"
