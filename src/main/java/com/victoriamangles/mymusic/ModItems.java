@@ -19,10 +19,9 @@ public class ModItems {
 
     static {
         for (ModDiscs.DiscDefinition disc : ModDiscs.ALL) {
-            // Laenge in SEKUNDEN: Der hier benutzte Vanilla-Konstruktor
-            // RecordItem(int, SoundEvent, Properties, int lengthInSeconds) rechnet intern
-            // selbst x20 in Ticks um (im Forge-47.4.2-Bytecode geprueft, 26.11.2026).
-            // Nur der Supplier-Konstruktor erwartet Ticks. Daher hier KEIN x20.
+            // Laenge kommt bereits fertig aus ModDiscs.ALL (via ModDiscLengths).
+            // WICHTIG: In diesem Environment wird der Laengen-Wert direkt als
+            // Sekunden interpretiert, nicht als Ticks - empirisch bestaetigt.
             RegistryObject<Item> item = ITEMS.register(disc.id(), () -> new RecordItem(
                     disc.comparatorOutput(),
                     ModSounds.SOUND_MAP.get(disc.id()).get(),
