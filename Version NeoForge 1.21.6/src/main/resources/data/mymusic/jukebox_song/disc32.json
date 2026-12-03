@@ -1,0 +1,8 @@
+{
+  "sound_event": "mymusic:disc32",
+  "description": {
+    "translate": "record.mymusic.disc32"
+  },
+  "length_in_seconds": 169,
+  "comparator_output": 2
+}

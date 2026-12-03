@@ -1,0 +1,19 @@
+package com.victoriamangles.mymusic;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+
+@Mod(MyMusic.MODID)
+public class MyMusic {
+
+    public static final String MODID = "mymusic";
+
+    public MyMusic(IEventBus modEventBus, ModContainer container) {
+        ModSounds.SOUNDS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
+
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.LOCAL, ModConfig.COMMON_SPEC, ModConfig.FILE_NAME);
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "sound_event": "mymusic:disc28",
+  "description": {
+    "translate": "record.mymusic.disc28"
+  },
+  "length_in_seconds": 235,
+  "comparator_output": 13
+}

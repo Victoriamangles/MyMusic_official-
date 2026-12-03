@@ -1,0 +1,20 @@
+package com.victoriamangles.mymusic;
+
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod(MyMusic.MODID)
+public class MyMusic {
+
+    public static final String MODID = "mymusic";
+
+    public MyMusic(FMLJavaModLoadingContext context) {
+        BusGroup modEventBus = context.getModBusGroup();
+        ModSounds.SOUNDS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
+
+        context.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON, ModConfig.COMMON_SPEC, ModConfig.FILE_NAME);
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "sound_event": "mymusic:disc94",
+  "description": {
+    "translate": "record.mymusic.disc94"
+  },
+  "length_in_seconds": 184,
+  "comparator_output": 4
+}
