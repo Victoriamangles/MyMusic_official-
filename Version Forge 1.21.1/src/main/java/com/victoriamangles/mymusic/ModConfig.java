@@ -15,14 +15,14 @@ import java.util.regex.Pattern;
 
 /**
  * Player-adjustable settings.
- * File: config/MyMusic/mymusic-common.toml
+ * File: config/MyMusic/Official/mymusic-common.toml
  *
  * NOTE: disc names and lengths are fixed in the mod (ModDiscs.java) and
  * cannot be changed by config.
  */
 public class ModConfig {
 
-    public static final String FILE_NAME = "MyMusic/mymusic-common.toml";
+    public static final String FILE_NAME = "MyMusic/Official/mymusic-common.toml";
 
     private static final List<Integer> DEFAULT_BACKGROUND_DISCS = List.of(5, 19, 27, 31, 33, 35, 36, 38);
 
@@ -93,7 +93,7 @@ public class ModConfig {
         BACKGROUND_MUSIC_DISCS = builder
                 .comment("Which disc numbers should ADDITIONALLY play as normal background music?",
                         "Enter only the number, e.g.: background_music_discs = [1, 4, 6, 12, 41]",
-                        "Only discs whose .ogg file exists in config/MyMusic/Music/ are used.",
+                        "Only discs whose .ogg file exists in config/MyMusic/Official/Music/ are used.",
                         "They play in all Overworld biomes that have their own music pool (forests,",
                         "deserts, jungles, mountains, caves, swamps ...). The generic 'music.game'",
                         "pool is NOT used, to avoid frequent playback in modded dimensions.")

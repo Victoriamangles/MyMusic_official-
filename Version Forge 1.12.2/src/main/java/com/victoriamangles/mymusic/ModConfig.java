@@ -5,7 +5,7 @@ import net.minecraftforge.fml.common.Loader;
 
 import java.io.File;
 
-/** config/MyMusic/mymusic-common.cfg */
+/** config/MyMusic/Official/mymusic-common.cfg */
 public final class ModConfig {
 
     public static boolean lootEnabled = true;
@@ -26,7 +26,7 @@ public final class ModConfig {
     private ModConfig() {}
 
     public static File musicFolder() {
-        return new File(Loader.instance().getConfigDir(), "MyMusic/Music");
+        return new File(Loader.instance().getConfigDir(), "MyMusic/Official/Music");
     }
 
     public static synchronized void load() {
@@ -34,7 +34,7 @@ public final class ModConfig {
             return;
         }
         loaded = true;
-        Configuration c = new Configuration(new File(Loader.instance().getConfigDir(), "MyMusic/mymusic-common.cfg"));
+        Configuration c = new Configuration(new File(Loader.instance().getConfigDir(), "MyMusic/Official/mymusic-common.cfg"));
         c.load();
         lootEnabled = c.get("loot_chests", "enabled", lootEnabled, "Discs in loot chests?").getBoolean();
         lootChance = c.get("loot_chests", "chance", lootChance, "Chance per chest (0.0-1.0)", 0.0, 1.0).getDouble();

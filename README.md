@@ -1,6 +1,6 @@
 # MyMusic Official
 
-**Forge and NeoForge · Minecraft 1.12.2 – 26.3** · Mod ID `mymusic` · Version 1.2 · by Victoriamangles
+**Forge and NeoForge · Minecraft 1.12.2 – 26.3** · Mod ID `mymusic` · Version 1.3 · by Victoriamangles
 
 MyMusic adds **100 custom music discs** with their own textures, names and fixed song lengths.
 The mod ships **without audio** – you place your own `.ogg` files in a folder and the discs play them.
@@ -54,7 +54,7 @@ auto-stop have not been checked in game on the new versions.
 - 1.12.2: config file is `mymusic-common.cfg`; background music uses the general game music; comparator output is vanilla.
 
 ## How to add the music
-1. Start the game once – the folder `.minecraft/config/MyMusic/Music/` is created.
+1. Start the game once – the folder `.minecraft/config/MyMusic/Official/Music/` is created.
 2. Put your files there as `disc1.ogg`, `disc2.ogg`, … `disc100.ogg`.
 3. Restart the game.
 
@@ -66,11 +66,15 @@ ffmpeg -i song.mp3 -map 0:a:0 -ac 1 -c:a libvorbis -q:a 6 disc1.ogg
 ```
 
 ## Config
-`config/MyMusic/mymusic-common.toml` – loot chance, mob drops, background music discs, auto-stop.
+`config/MyMusic/Official/mymusic-common.toml` – loot chance, mob drops, background music discs, auto-stop.
 
 ## Compatibility
-- Works with **MyMusic – Main Music** at the same time (separate mod ID).
+- Works with **MyMusic – Main Music** at the same time (separate mod ID). Both mods use their own folders (`config/MyMusic/Official/` and `config/MyMusic/MainMusic/`), so each mod only plays its own discs.
 - Do not install together with MyMusic Privat (same mod ID).
+
+## Changelog 1.3
+- Own config folder `config/MyMusic/Official/` (music files and config file), no longer shared with Main Music.
+- **Upgrading:** move your `discX.ogg` files from `config/MyMusic/Music/` to `config/MyMusic/Official/Music/`. The old folder is no longer read. The config file `mymusic-common.toml` is created again with default values (copy your old settings over if you changed any).
 
 ## Changelog 1.2
 - Ported to Forge and NeoForge versions from 1.12.2 to 26.3

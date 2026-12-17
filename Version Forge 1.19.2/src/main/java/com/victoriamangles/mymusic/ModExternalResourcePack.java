@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 @Mod.EventBusSubscriber(modid = MyMusic.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModExternalResourcePack {
 
-    private static final String FOLDER_NAME = "MyMusic/Music";
+    private static final String FOLDER_NAME = "MyMusic/Official/Music";
     private static final String NAMESPACE = "mymusic";
     private static final String SOUND_PREFIX = "sounds/records/";
 
