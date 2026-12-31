@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "item": "mymusic:disc1"
+    },
+    "title": {
+      "translate": "advancement.mymusic.root.title"
+    },
+    "description": {
+      "translate": "advancement.mymusic.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/note_block.png",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

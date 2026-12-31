@@ -19,6 +19,7 @@ public class ModCreativeTab {
                     .title(Component.translatable("itemGroup.mymusic"))
                     .icon(() -> new ItemStack(Items.MUSIC_DISC_13))
                     .displayItems((parameters, output) -> {
+                        output.accept(ModJukebox.ITEM.get());
                         for (ModDiscs.DiscDefinition disc : ModDiscs.ALL) {
                             output.accept(ModItems.ITEM_MAP.get(disc.id()).get());
                         }

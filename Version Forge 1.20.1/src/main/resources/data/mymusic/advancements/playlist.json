@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "mymusic:disc6"
+    },
+    "title": {
+      "translate": "advancement.mymusic.playlist.title"
+    },
+    "description": {
+      "translate": "advancement.mymusic.playlist.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mymusic:jukebox"
+}

@@ -46,7 +46,7 @@ public class ModLootDrops {
                 .when(LootItemRandomChanceCondition.randomChance((float) (double) ModConfig.LOOT_CHEST_CHANCE.get()));
 
         for (Item disc : allDiscs) {
-            poolBuilder.add(LootItem.lootTableItem(disc).setWeight(1));
+            poolBuilder.add(LootItem.lootTableItem(disc).setWeight(weightOf(disc)));
         }
 
         event.getTable().addPool(poolBuilder.build());
@@ -76,7 +76,7 @@ public class ModLootDrops {
             return;
         }
 
-        Item randomDisc = allDiscs.get(RANDOM.nextInt(allDiscs.size()));
+        Item randomDisc = pickWeighted(allDiscs);
         entity.spawnAtLocation(new ItemStack(randomDisc));
     }
 
@@ -89,5 +89,24 @@ public class ModLootDrops {
             }
         }
         return items;
+    }
+
+    private static int weightOf(Item item) {
+        return item instanceof TieredDiscItem disc ? ModRarity.tier(disc.number).weight : 1;
+    }
+
+    private static Item pickWeighted(List<Item> discs) {
+        int total = 0;
+        for (Item disc : discs) {
+            total += weightOf(disc);
+        }
+        int roll = RANDOM.nextInt(total);
+        for (Item disc : discs) {
+            roll -= weightOf(disc);
+            if (roll < 0) {
+                return disc;
+            }
+        }
+        return discs.get(0);
     }
 }

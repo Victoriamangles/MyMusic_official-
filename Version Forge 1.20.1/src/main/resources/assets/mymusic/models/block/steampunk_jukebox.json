@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "mymusic:block/steampunk_jukebox_side",
+    "up": "mymusic:block/steampunk_jukebox_top",
+    "down": "mymusic:block/steampunk_jukebox_side",
+    "north": "mymusic:block/steampunk_jukebox_front",
+    "south": "mymusic:block/steampunk_jukebox_side",
+    "east": "mymusic:block/steampunk_jukebox_side",
+    "west": "mymusic:block/steampunk_jukebox_side"
+  }
+}

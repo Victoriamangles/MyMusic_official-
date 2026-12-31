@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "mymusic:disc20"
+    },
+    "title": {
+      "translate": "advancement.mymusic.legendary.title"
+    },
+    "description": {
+      "translate": "advancement.mymusic.legendary.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mymusic:root"
+}

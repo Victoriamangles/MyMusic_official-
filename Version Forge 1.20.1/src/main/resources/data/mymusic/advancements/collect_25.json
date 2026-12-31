@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "mymusic:disc3"
+    },
+    "title": {
+      "translate": "advancement.mymusic.collect_25.title"
+    },
+    "description": {
+      "translate": "advancement.mymusic.collect_25.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mymusic:collect_10"
+}

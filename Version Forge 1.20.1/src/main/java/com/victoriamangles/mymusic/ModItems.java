@@ -1,8 +1,6 @@
 package com.victoriamangles.mymusic;
 
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.RecordItem;
-import net.minecraft.world.item.Rarity;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -23,12 +21,12 @@ public class ModItems {
             // RecordItem(int, SoundEvent, Properties, int lengthInSeconds) rechnet intern
             // selbst x20 in Ticks um (im Forge-47.4.2-Bytecode geprueft, 26.11.2026).
             // Nur der Supplier-Konstruktor erwartet Ticks. Daher hier KEIN x20.
-            RegistryObject<Item> item = ITEMS.register(disc.id(), () -> new RecordItem(
+            RegistryObject<Item> item = ITEMS.register(disc.id(), () -> new TieredDiscItem(
+                    Integer.parseInt(disc.id().substring(4)),
                     disc.comparatorOutput(),
                     ModSounds.SOUND_MAP.get(disc.id()).get(),
                     new Item.Properties()
-                            .stacksTo(1)
-                            .rarity(Rarity.RARE),
+                            .stacksTo(1),
                     disc.lengthInSeconds()
             ));
             ITEM_MAP.put(disc.id(), item);

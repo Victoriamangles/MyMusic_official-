@@ -1,0 +1,304 @@
+{
+  "criteria": {
+    "disc1": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc2": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc3": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc4": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc5": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc6": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc7": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc8": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc9": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc10": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc11": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc12": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc13": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc14": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc15": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc16": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc17": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc18": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc19": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc20": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc21": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc22": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc23": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc24": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc25": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc26": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc27": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc28": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc29": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc30": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc31": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc32": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc33": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc34": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc35": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc36": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc37": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc38": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc39": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc40": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc41": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc42": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc43": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc44": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc45": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc46": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc47": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc48": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc49": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc50": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc51": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc52": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc53": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc54": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc55": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc56": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc57": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc58": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc59": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc60": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc61": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc62": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc63": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc64": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc65": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc66": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc67": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc68": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc69": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc70": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc71": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc72": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc73": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc74": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc75": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc76": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc77": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc78": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc79": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc80": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc81": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc82": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc83": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc84": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc85": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc86": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc87": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc88": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc89": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc90": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc91": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc92": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc93": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc94": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc95": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc96": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc97": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc98": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc99": {
+      "trigger": "minecraft:impossible"
+    },
+    "disc100": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

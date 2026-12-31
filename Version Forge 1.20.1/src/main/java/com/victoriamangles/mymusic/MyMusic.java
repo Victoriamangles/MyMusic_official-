@@ -15,6 +15,7 @@ public class MyMusic {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModSounds.SOUNDS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModJukebox.register(modEventBus);
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
 
         ModLoadingContext.get().registerConfig(Type.COMMON, ModConfig.COMMON_SPEC, ModConfig.FILE_NAME);

@@ -39,6 +39,10 @@ public class ModConfig {
 
     public static final ForgeConfigSpec.BooleanValue AUTO_STOP_ENABLED;
 
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> LEGENDARY_DISCS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> EPIC_DISCS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> RARE_DISCS;
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
@@ -109,6 +113,25 @@ public class ModConfig {
                         "the jukebox ejects the disc so the sound really stops.",
                         "Set to false to keep vanilla behaviour (disc stays inside until taken out).")
                 .define("auto_stop_enabled", true);
+
+        builder.pop();
+
+        builder.push("rarity");
+
+        LEGENDARY_DISCS = builder
+                .comment("Legendary discs (gold name, found least often).")
+                .defineList("legendary_discs", Arrays.asList(20, 40, 60, 80, 100),
+                        obj -> obj instanceof Integer);
+
+        EPIC_DISCS = builder
+                .comment("Epic discs (purple name).")
+                .defineList("epic_discs", Arrays.asList(5, 15, 25, 35, 45, 55, 65, 75, 85, 95),
+                        obj -> obj instanceof Integer);
+
+        RARE_DISCS = builder
+                .comment("Rare discs (aqua name). All others are common.")
+                .defineList("rare_discs", Arrays.asList(1, 9, 13, 17, 21, 29, 33, 37, 41, 49, 53, 57, 61, 69, 73, 77, 81, 89, 93, 97),
+                        obj -> obj instanceof Integer);
 
         builder.pop();
 
